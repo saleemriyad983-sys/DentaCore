@@ -1,0 +1,18 @@
+# DENTAL PRO - Security & Rewrite Rules
+Options -Indexes
+
+<FilesMatch "(\.sql|\.log|\.env|\.json|database\.php)$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteCond %{REQUEST_URI} !/public/
+    RewriteRule ^$ index.php [L]
+</IfModule>
